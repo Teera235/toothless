@@ -1,0 +1,27 @@
+{
+  "name": "toothless",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Blocky toy-style Thai cartoon Shorts rendered from code",
+  "scripts": {
+    "audio": "python pipeline/build_audio.py",
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Episode out/episode.mp4 --gl=swangle",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

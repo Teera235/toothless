@@ -1,0 +1,4 @@
+edge-tts==7.4.2
+azure-cognitiveservices-speech==1.*
+pythainlp==5.*
+numpy==2.*

@@ -1,0 +1,21 @@
+{
+  "id": "test-hero",
+  "note": "ตัวละครชั่วคราวสำหรับทดสอบ pipeline เท่านั้น ตัวจริงจะออกแบบในงานแรกข้อ 3 (ชื่อ TBD)",
+  "colors": {
+    "skin": "#f2c49b",
+    "shirt": "#2bb3a3",
+    "pants": "#3d4a8f",
+    "shoes": "#2a2a3a",
+    "cap": "#ff8a3d",
+    "outline": "#1b1b2b",
+    "eyes": "#1b1b2b",
+    "mouth": "#7a2e3a"
+  },
+  "size": {
+    "leg": [0.42, 0.85, 0.42],
+    "torso": [1.0, 1.0, 0.55],
+    "arm": [0.36, 0.95, 0.36],
+    "head": [0.82, 0.82, 0.82]
+  },
+  "accessory": "cap"
+}
