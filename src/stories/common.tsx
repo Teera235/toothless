@@ -15,7 +15,11 @@ export const idle = (f: number, talking: number, phase = 0): Pose => ({
   headTilt: 0.05 * Math.sin(f * 0.07 + phase),
 });
 
-export const CameraRig: React.FC<{ shots: Shot[] }> = ({ shots }) => {
+/** Camera shake 0..1 per frame (impacts, magic moments); deterministic wobble. */
+export const shakeOffset = (f: number, amount: number): [number, number] =>
+  amount <= 0 ? [0, 0] : [amount * 0.12 * Math.sin(f * 2.3) * Math.cos(f * 0.7), amount * 0.1 * Math.sin(f * 3.1 + 1)];
+
+export const CameraRig: React.FC<{ shots: Shot[]; shake?: (f: number) => number }> = ({ shots, shake }) => {
   const frame = useCurrentFrame();
   const camera = useThree((s) => s.camera);
   const shot = shots.find((s) => frame >= s.from && frame < s.to) ?? shots[shots.length - 1];
@@ -27,8 +31,9 @@ export const CameraRig: React.FC<{ shots: Shot[] }> = ({ shots }) => {
   const p = lerp3(shot.pos[0], shot.pos[1], t);
   const q = lerp3(shot.target[0], shot.target[1], t);
   // frame-driven, so mutating during render is deterministic: Remotion re-renders every frame
-  camera.position.set(p[0], p[1], p[2]);
-  camera.lookAt(q[0], q[1], q[2]);
+  const [sx, sy] = shakeOffset(frame, shake ? shake(frame) : 0);
+  camera.position.set(p[0] + sx, p[1] + sy, p[2]);
+  camera.lookAt(q[0] + sx * 0.5, q[1] + sy * 0.5, q[2]);
   return null;
 };
 
@@ -44,5 +49,7 @@ export type StoryDef = {
   shots: (tl: Timeline) => Shot[];
   Scene: React.FC<{ tl: Timeline }>;
   Overlay?: React.FC<{ tl: Timeline }>;
+  /** camera shake amount 0..1 at a frame */
+  shake?: (tl: Timeline, f: number) => number;
   background: string;
 };

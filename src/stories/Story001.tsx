@@ -2,12 +2,13 @@
  * story-001 "ต้นไม้บนหัว": everyone's head-plant grows with happiness. A's never grows,
  * until A gets a crying kid's kite back. Twist: the kid passes a flower on to a stranger.
  */
-import { Easing, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, useCurrentFrame } from "remotion";
 import candA from "../../characters/cand-a.json";
 import candB from "../../characters/cand-b.json";
 import candC from "../../characters/cand-c.json";
 import { lerp, ramp, shotsAt, walk, type Timeline } from "../lib/timeline";
 import { Character, Flower, type PlantState, type Pose } from "../scene/Character";
+import { Glow, Motes, Petals, Ripple, Sparkles } from "../scene/Fx";
 import { IceCream, Kite, Tears, ToyRobot } from "../scene/Props";
 import { Ground, PLAYGROUND_X as PX, Playground, Town } from "../scene/Sets";
 import type { HumanoidConfig, Vec3 } from "../types";
@@ -31,7 +32,7 @@ const KITE_IN_TREE: Vec3 = [PX - 0.9, 3.95, -0.05];
 
 const shots = (tl: Timeline) =>
   shotsAt(tl, [
-    { at: "hook", pos: [[0, 4.2, 21], [0, 2.7, 7.2]], target: [[0, 2.4, -0.8], [0, 2.3, 0.5]] },
+    { at: "hook", noPunch: true, pos: [[0, 4.2, 21], [0, 2.7, 7.2]], target: [[0, 2.4, -0.8], [0, 2.3, 0.5]] },
     { at: "baker", pos: [[-2.3, 3.2, 4.4], [-2.8, 3.0, 5.2]], target: [[-3.4, 3.0, -1.3], [-3.4, 2.6, -1.3]] },
     { at: "postman", pos: [[4.6, 2.5, 4.4], [4.0, 2.4, 5.2]], target: [[3.4, 2.4, -0.6], [3.4, 2.1, -0.6]] },
     { at: "mine", pos: [[0.7, 3.0, 4.4], [0.3, 2.8, 3.4]], target: [[0, 2.4, 0.5], [0, 2.5, 0.5]] },
@@ -45,11 +46,15 @@ const shots = (tl: Timeline) =>
     { at: "fall", pos: [[PX - 0.2, 2.6, 6.6], [PX + 0.3, 2.6, 6.0]], target: [[PX - 1.1, 2.6, -0.8], [PX - 1.0, 1.9, -0.6]] },
     { at: "laugh", pos: [[PX + 0.7, 2.4, 6.4], [PX + 0.5, 2.2, 5.6]], target: [[PX + 0.4, 1.6, 0.3], [PX + 0.4, 1.6, 0.3]] },
     { at: "tickle", pos: [[PX + 0.4, 3.0, 3.2], [PX + 0.1, 3.1, 2.7]], target: [[PX - 0.1, 2.6, 0.4], [PX - 0.1, 2.7, 0.4]] },
-    { at: "bloom", pos: [[PX - 0.1, 3.5, 2.4], [PX - 0.1, 3.4, 1.9]], target: [[PX - 0.1, 2.95, 0.4], [PX - 0.1, 3.0, 0.4]] },
+    { at: "bloom", noPunch: true, pos: [[PX - 0.1, 3.5, 2.4], [PX - 0.1, 3.4, 1.9]], target: [[PX - 0.1, 2.95, 0.4], [PX - 0.1, 3.0, 0.4]] },
     { at: "learn1", pos: [[PX + 0.4, 1.5, 7.2], [PX + 0.4, 1.9, 6.0]], target: [[PX + 0.4, 1.9, 0.3], [PX + 0.4, 1.9, 0.3]] },
     { at: "give", pos: [[PX + 1.7, 2.2, 4.6], [PX + 1.3, 2.1, 4.1]], target: [[PX + 0.4, 1.7, 0.3], [PX + 0.4, 1.7, 0.3]] },
-    { at: "twist", pos: [[PX + 1.6, 2.8, 10.5], [PX + 1.7, 3.4, 13.0]], target: [[PX + 1.7, 1.6, 0.3], [PX + 1.7, 1.8, 0.3]] },
-  ]);
+    { at: "twist", noPunch: true, pos: [[PX + 1.6, 2.8, 10.5], [PX + 1.7, 3.4, 13.0]], target: [[PX + 1.7, 1.6, 0.3], [PX + 1.7, 1.8, 0.3]] },
+  ], { punch: 80 });
+
+/** hook: the town's plants pop up one by one (matches the "pop" sfx at +1.6/1.8/2.0 s) */
+const HOOK_POPS = { baker: 48, postman: 54, a: 60 };
+const popIn = (f: number, at: number) => ramp(f, at, at + 10, Easing.out(Easing.back(3)));
 
 const Scene: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const f = useCurrentFrame();
@@ -131,7 +136,7 @@ const Scene: React.FC<{ tl: Timeline }> = ({ tl }) => {
   const bloom = ramp(f, tl.s("bloom") + 4, tl.s("bloom") + 40, Easing.out(Easing.back(2)));
   const plucked = f >= tl.s("give") + 16;
   const aPlant: PlantState = {
-    stem: 0.26 + 0.16 * bloom,
+    stem: (0.26 + 0.16 * bloom) * popIn(f, HOOK_POPS.a),
     canopy: 0,
     bloom: plucked ? 0 : bloom,
     sway: tl.between(f, "tickle", "learn1") ? 0.25 * Math.sin(f * 0.9) : 0.04 * Math.sin(f * 0.08),
@@ -196,13 +201,13 @@ const Scene: React.FC<{ tl: Timeline }> = ({ tl }) => {
         cfg={BAKER}
         pose={{ ...idle(f, 0, 1), yaw: 0.25, bob: -0.05 * bump, headPitch: 0.1 * bump }}
         position={BAKER_AT}
-        plant={{ stem: 0.2, canopy: 1.15, flowers: 0, sway: 0.08 * bump * Math.sin(f * 0.9) }}
+        plant={{ stem: 0.2 * popIn(f, HOOK_POPS.baker), canopy: 1.15 * popIn(f, HOOK_POPS.baker), flowers: 0, sway: 0.08 * bump * Math.sin(f * 0.9) }}
       />
       <Character
         cfg={POSTMAN}
         pose={{ ...idle(f, 0, 3), yaw: -0.3, armR: tl.between(f, "postman", "mine") ? -0.4 + 0.3 * Math.sin(f * 0.4) : 0 }}
         position={POST_AT}
-        plant={{ stem: 0.25, canopy: 0.9, flowers: 8, flowerColor: "#ff7eb6", sway: 0.04 * Math.sin(f * 0.1) }}
+        plant={{ stem: 0.25 * popIn(f, HOOK_POPS.postman), canopy: 0.9 * popIn(f, HOOK_POPS.postman), flowers: f >= HOOK_POPS.postman + 6 ? 8 : 0, flowerColor: "#ff7eb6", sway: 0.04 * Math.sin(f * 0.1) }}
       />
 
       {/* playground */}
@@ -234,10 +239,44 @@ const Scene: React.FC<{ tl: Timeline }> = ({ tl }) => {
         holdR={bGot ? <Flower color="#ffd23f" /> : null}
       />
 
+      {/* ---------- VFX ---------- */}
+      {inTown && <Motes frame={f} center={[0, 0.3, -0.5]} spread={[10, 4.5, 5]} count={34} opacity={0.55} />}
+      <Sparkles frame={f} start={HOOK_POPS.baker} at={[BAKER_AT[0], 3.6, BAKER_AT[2]]} count={18} seed={11} />
+      <Sparkles frame={f} start={HOOK_POPS.postman} at={[POST_AT[0], 3.4, POST_AT[2]]} count={18} seed={12} />
+      <Sparkles frame={f} start={HOOK_POPS.a} at={[A_TOWN[0], 2.9, A_TOWN[2]]} count={14} seed={13} size={0.07} />
+      <Sparkles frame={f} start={tl.s("try1") + 6} at={[A_TOWN[0] + 0.6, 1.6, A_TOWN[2] + 0.3]} count={12} seed={14} size={0.06} speed={1.6} />
+      <Sparkles frame={f} start={tl.s("try2") + 6} at={[A_TOWN[0] + 0.6, 1.6, A_TOWN[2] + 0.3]} count={12} seed={15} size={0.06} speed={1.6} />
+      {/* playground turns magical from the tickle on */}
+      {f >= tl.s("tickle") && (
+        <Motes frame={f} center={[PX, 0.2, 0]} spread={[8, 4.5, 5]} count={46} opacity={Math.min(1, (f - tl.s("tickle")) / 30)} color="#fff0a8" />
+      )}
+      <Sparkles frame={f} start={tl.s("laugh") + 26} at={[C_AT[0], 2.3, C_AT[2]]} count={16} seed={21} size={0.07} speed={1.8} />
+      <Glow at={[PX - 0.1, 3.05, 0.4]} radius={0.32} strength={tl.between(f, "bloom") && !(f >= tl.s("give") + 16) ? ramp(f, tl.s("bloom"), tl.s("bloom") + 12) * (0.6 + 0.2 * Math.sin(f * 0.25)) : 0} />
+      <Sparkles frame={f} start={tl.s("bloom") + 4} at={[PX - 0.1, 3.05, 0.4]} count={34} seed={22} speed={1.5} life={40} size={0.035} />
+      <Ripple frame={f} start={tl.s("bloom") + 4} at={[PX - 0.1, 0, 0.4]} maxR={3.2} life={34} />
+      <Petals frame={f} start={tl.s("learn1") - 20} center={[PX + 0.4, 0, -0.6]} spread={5} count={34} />
+      <Sparkles frame={f} start={tl.s("give") + 40} at={[C_AT[0] - 0.3, 1.4, C_AT[2] + 0.3]} count={18} seed={23} size={0.07} speed={1.8} />
+      <Glow at={[B_AT[0], 3.2, B_AT[2]]} radius={0.8} strength={ramp(f, tw + 92, tw + 104) * (0.7 + 0.3 * Math.sin(f * 0.25))} color="#fff0a8" />
+      <Sparkles frame={f} start={tw + 92} at={[B_AT[0], 3.1, B_AT[2]]} count={30} seed={24} speed={2.6} />
+      <Ripple frame={f} start={tw + 92} at={[B_AT[0], 0, B_AT[2]]} maxR={2.6} />
+
       {/* A, wherever the story is */}
       <Character cfg={A} pose={aPose} position={aPos} plant={aPlant} holdR={aHoldR} holdL={aHoldL} smudge={smudge} />
     </group>
   );
 };
 
-export const story001: StoryDef = { shots, Scene, background: "#a7dcff" };
+/** white flash on the bloom and on the twist's final gift */
+const Overlay: React.FC<{ tl: Timeline }> = ({ tl }) => {
+  const f = useCurrentFrame();
+  const flash = (at: number) => (f >= at && f < at + 12 ? 0.55 * (1 - (f - at) / 12) : 0);
+  const o = Math.max(flash(tl.s("bloom") + 4), flash(tl.s("twist") + 92) * 0.6);
+  return o > 0 ? <AbsoluteFill style={{ backgroundColor: "#fffbe6", opacity: o }} /> : null;
+};
+
+const shake = (tl: Timeline, f: number) => {
+  const hit = (at: number, len = 8) => (f >= at && f < at + len ? 1 - (f - at) / len : 0);
+  return Math.max(hit(tl.e("climb") - 6), hit(tl.s("fall") + 56), 0.4 * hit(tl.s("bloom") + 4, 14));
+};
+
+export const story001: StoryDef = { shots, Scene, Overlay, shake, background: "#a7dcff" };

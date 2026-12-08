@@ -2,29 +2,261 @@
   "id": "story-001",
   "title": "ต้นไม้บนหัว",
   "voices": {
-    "A": { "voice": "th-TH-NiwatNeural", "rate": "+6%", "pitch": 1.38 },
-    "C": { "voice": "th-TH-PremwadeeNeural", "rate": "+4%", "pitch": 1.32 }
+    "A": {
+      "voice": "th-TH-NiwatNeural",
+      "rate": "+6%",
+      "pitch": 1.38
+    },
+    "C": {
+      "voice": "th-TH-PremwadeeNeural",
+      "rate": "+4%",
+      "pitch": 1.32
+    }
   },
   "gap": 0.28,
   "lines": [
-    { "id": "hook", "speaker": "A", "text": "ในเมืองนี้ ทุกคนมีต้นไม้เล็ก ๆ บนหัว ที่โตตามความสุขของเรา" },
-    { "id": "baker", "speaker": "A", "text": "คุณลุงร้านขนมปัง มีต้นไม้สูง จนชนกันสาด" },
-    { "id": "postman", "speaker": "A", "text": "พี่บุรุษไปรษณีย์ มีดอกไม้ บานเต็มหัว" },
-    { "id": "mine", "speaker": "A", "text": "แต่ต้นของฉัน เป็นแค่ต้นอ่อน สองใบ ที่ไม่เคยโตเลย" },
-    { "id": "try1", "speaker": "A", "text": "ฉันลองกินไอศกรีม สามสกู๊ป" },
-    { "id": "try2", "speaker": "A", "text": "ลองซื้อของเล่น ชิ้นที่อยากได้ที่สุด" },
-    { "id": "still", "speaker": "A", "text": "ต้นอ่อนก็ยังนิ่ง เหมือนเดิม" },
-    { "id": "sawC", "speaker": "A", "text": "วันหนึ่ง ฉันเห็นน้องคนหนึ่ง นั่งร้องไห้อยู่ที่สนามเด็กเล่น" },
-    { "id": "wilted", "speaker": "A", "text": "ต้นไม้บนหัวของน้อง เหี่ยวจนเกือบแห้ง" },
-    { "id": "kite", "speaker": "C", "text": "ว่าวของหนู ติดอยู่บนต้นไม้ ไม่มีใครช่วยเลย" },
-    { "id": "climb", "speaker": "A", "text": "ฉันปีนต้นไม้ไม่เป็น แต่ก็ลองปีนขึ้นไป" },
-    { "id": "fall", "speaker": "A", "text": "ตกลงมาสองรอบ เลอะไปทั้งตัว" },
-    { "id": "laugh", "speaker": "A", "text": "พอได้ว่าวคืน น้องก็หัวเราะออกมา" },
-    { "id": "tickle", "speaker": "A", "text": "แล้วหัวของฉัน ก็รู้สึกจั๊กจี้แปลก ๆ" },
-    { "id": "bloom", "speaker": "A", "text": "ต้นอ่อนที่ไม่เคยโต ผลิดอกแรกออกมา" },
-    { "id": "learn1", "speaker": "A", "text": "ฉันเพิ่งรู้ว่า ต้นไม้บนหัว ไม่ได้โตจากความสุขที่เราได้รับ" },
-    { "id": "learn2", "speaker": "A", "text": "แต่โตจากความสุข ที่เราให้คนอื่น" },
-    { "id": "give", "speaker": "A", "text": "ฉันเลยเด็ดดอกแรกนั้น ให้น้องไปเลย" },
-    { "id": "twist", "speaker": "A", "text": "ส่วนน้องคนนั้น ตอนนี้กำลังเด็ดดอกไม้บนหัวตัวเอง ให้คนแปลกหน้าอีกคน" }
+    {
+      "id": "hook",
+      "speaker": "A",
+      "text": "ในเมืองนี้ ทุกคนมีต้นไม้เล็ก ๆ บนหัว ที่โตตามความสุขของเรา"
+    },
+    {
+      "id": "baker",
+      "speaker": "A",
+      "text": "คุณลุงร้านขนมปัง มีต้นไม้สูง จนชนกันสาด"
+    },
+    {
+      "id": "postman",
+      "speaker": "A",
+      "text": "พี่บุรุษไปรษณีย์ มีดอกไม้ บานเต็มหัว"
+    },
+    {
+      "id": "mine",
+      "speaker": "A",
+      "text": "แต่ต้นของฉัน เป็นแค่ต้นอ่อน สองใบ ที่ไม่เคยโตเลย"
+    },
+    {
+      "id": "try1",
+      "speaker": "A",
+      "text": "ฉันลองกินไอศกรีม สามสกู๊ป"
+    },
+    {
+      "id": "try2",
+      "speaker": "A",
+      "text": "ลองซื้อของเล่น ชิ้นที่อยากได้ที่สุด"
+    },
+    {
+      "id": "still",
+      "speaker": "A",
+      "text": "ต้นอ่อนก็ยังนิ่ง เหมือนเดิม"
+    },
+    {
+      "id": "sawC",
+      "speaker": "A",
+      "text": "วันหนึ่ง ฉันเห็นน้องคนหนึ่ง นั่งร้องไห้อยู่ที่สนามเด็กเล่น"
+    },
+    {
+      "id": "wilted",
+      "speaker": "A",
+      "text": "ต้นไม้บนหัวของน้อง เหี่ยวจนเกือบแห้ง"
+    },
+    {
+      "id": "kite",
+      "speaker": "C",
+      "text": "ว่าวของหนู ติดอยู่บนต้นไม้ ไม่มีใครช่วยเลย"
+    },
+    {
+      "id": "climb",
+      "speaker": "A",
+      "text": "ฉันปีนต้นไม้ไม่เป็น แต่ก็ลองปีนขึ้นไป"
+    },
+    {
+      "id": "fall",
+      "speaker": "A",
+      "text": "ตกลงมาสองรอบ เลอะไปทั้งตัว"
+    },
+    {
+      "id": "laugh",
+      "speaker": "A",
+      "text": "พอได้ว่าวคืน น้องก็หัวเราะออกมา"
+    },
+    {
+      "id": "tickle",
+      "speaker": "A",
+      "text": "แล้วหัวของฉัน ก็รู้สึกจั๊กจี้แปลก ๆ"
+    },
+    {
+      "id": "bloom",
+      "speaker": "A",
+      "text": "ต้นอ่อนที่ไม่เคยโต ผลิดอกแรกออกมา"
+    },
+    {
+      "id": "learn1",
+      "speaker": "A",
+      "text": "ฉันเพิ่งรู้ว่า ต้นไม้บนหัว ไม่ได้โตจากความสุขที่เราได้รับ"
+    },
+    {
+      "id": "learn2",
+      "speaker": "A",
+      "text": "แต่โตจากความสุข ที่เราให้คนอื่น"
+    },
+    {
+      "id": "give",
+      "speaker": "A",
+      "text": "ฉันเลยเด็ดดอกแรกนั้น ให้น้องไปเลย"
+    },
+    {
+      "id": "twist",
+      "speaker": "A",
+      "text": "ส่วนน้องคนนั้น ตอนนี้กำลังเด็ดดอกไม้บนหัวตัวเอง ให้คนแปลกหน้าอีกคน"
+    }
+  ],
+  "music": [
+    {
+      "from": "hook",
+      "mood": "bright"
+    },
+    {
+      "from": "mine",
+      "mood": "curious"
+    },
+    {
+      "from": "sawC",
+      "mood": "soft"
+    },
+    {
+      "from": "laugh",
+      "mood": "warm"
+    },
+    {
+      "from": "tickle",
+      "mood": "magic"
+    },
+    {
+      "from": "give",
+      "mood": "warm"
+    }
+  ],
+  "sfx": [
+    {
+      "at": "hook",
+      "offset": 0.0,
+      "sound": "magic_up",
+      "gain": 0.9
+    },
+    {
+      "at": "hook",
+      "offset": 1.6,
+      "sound": "pop"
+    },
+    {
+      "at": "hook",
+      "offset": 1.8,
+      "sound": "pop"
+    },
+    {
+      "at": "hook",
+      "offset": 2.0,
+      "sound": "pop"
+    },
+    {
+      "at": "baker",
+      "offset": 0.6,
+      "sound": "boing"
+    },
+    {
+      "at": "postman",
+      "offset": 0.4,
+      "sound": "sparkle",
+      "gain": 0.6
+    },
+    {
+      "at": "mine",
+      "offset": 1.0,
+      "sound": "sad",
+      "gain": 0.7
+    },
+    {
+      "at": "try1",
+      "offset": 0.2,
+      "sound": "pop"
+    },
+    {
+      "at": "try2",
+      "offset": 0.2,
+      "sound": "pop"
+    },
+    {
+      "at": "still",
+      "offset": 0.3,
+      "sound": "sad",
+      "gain": 0.6
+    },
+    {
+      "at": "sawC",
+      "offset": 0.0,
+      "sound": "whoosh"
+    },
+    {
+      "at": "kite",
+      "offset": 0.0,
+      "sound": "rustle",
+      "gain": 0.7
+    },
+    {
+      "at": "climb",
+      "offset": 0.8,
+      "sound": "rustle",
+      "gain": 0.6
+    },
+    {
+      "at": "fall",
+      "offset": -0.45,
+      "sound": "thud"
+    },
+    {
+      "at": "fall",
+      "offset": 1.85,
+      "sound": "thud"
+    },
+    {
+      "at": "laugh",
+      "offset": 0.5,
+      "sound": "giggle"
+    },
+    {
+      "at": "tickle",
+      "offset": 0.2,
+      "sound": "rustle",
+      "gain": 0.8
+    },
+    {
+      "at": "bloom",
+      "offset": 0.1,
+      "sound": "magic_up",
+      "gain": 1.1
+    },
+    {
+      "at": "give",
+      "offset": 0.6,
+      "sound": "pop"
+    },
+    {
+      "at": "give",
+      "offset": 1.4,
+      "sound": "sparkle",
+      "gain": 0.7
+    },
+    {
+      "at": "twist",
+      "offset": 0.6,
+      "sound": "pop"
+    },
+    {
+      "at": "twist",
+      "offset": 3.1,
+      "sound": "magic_up",
+      "gain": 0.9
+    }
   ]
 }

@@ -28,7 +28,7 @@ export const Episode: React.FC<EpisodeProps> = ({ episode, voiceFile }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: story.background }}>
       <ThreeCanvas width={width} height={height} camera={{ fov: 38, near: 0.1, far: 120, position: [0, 3, 11] }}>
-        <CameraRig shots={story.shots(tl)} />
+        <CameraRig shots={story.shots(tl)} shake={story.shake ? (f) => story.shake!(tl, f) : undefined} />
         <Scene tl={tl} />
       </ThreeCanvas>
       {Overlay && <Overlay tl={tl} />}
