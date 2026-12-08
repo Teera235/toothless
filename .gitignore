@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# render output
+/out/
+*.mp4
+*.mov
+frames/
+
+# deps / build
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# sandbox for auditing external code (never commit third-party downloads)
+/sandbox/
