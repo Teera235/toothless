@@ -1,4 +1,5 @@
 name: render
+# Public repo: standard Linux runners are free. Keep licensed-but-non-redistributable assets out of git.
 
 on:
   workflow_dispatch:
