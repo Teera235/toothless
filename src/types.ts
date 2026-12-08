@@ -1,13 +1,18 @@
-export type Caption = { text: string; startFrame: number; endFrame: number };
+export type Caption = { text: string; startFrame: number; endFrame: number; speaker?: string };
+
+/** One spoken line; frames are where its audio sits in voice.wav. Scenes key off these ids. */
+export type Line = { id: string; speaker: string; text: string; startFrame: number; endFrame: number };
 
 export type EpisodeData = {
   id: string;
+  title?: string;
   fps: number;
   durationInFrames: number;
-  tts: { provider: string; voice: string; pitch: number; pitchMethod: string };
+  tts: { provider: string; pitchMethod: string; voices?: Record<string, unknown> };
+  lines: Line[];
   captions: Caption[];
-  /** mouth openness 0..1, one value per video frame */
-  mouth: number[];
+  /** mouth openness 0..1 per video frame, one track per speaker */
+  mouth: Record<string, number[]>;
 };
 
 export type Vec3 = [number, number, number];

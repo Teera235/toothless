@@ -206,6 +206,71 @@ def build_captions(lines: list[str], words: list[dict], total: float) -> list[di
 
 # ---------------------------------------------------------------- main
 
+def normalize_story(story: dict) -> tuple[list[dict], dict]:
+    """Accept both formats: lines as plain strings (one narrator) or {id, speaker, text}."""
+    voices = story.get("voices") or {
+        "A": {"voice": story.get("voice", "th-TH-NiwatNeural"), "rate": story.get("rate", "+0%"),
+              "pitch": story.get("pitch", 1.0)}}
+    lines = []
+    for i, ln in enumerate(story["lines"]):
+        if isinstance(ln, str):
+            ln = {"id": f"l{i}", "speaker": "A", "text": ln}
+        lines.append(ln)
+    return lines, voices
+
+
+CACHE_DIR = Path(".cache/tts")
+
+
+def synth_line(text: str, v: dict, tmp: Path, tag: str) -> tuple[np.ndarray, list[dict], str, str]:
+    """TTS one line (+ pitch shift). Cached by content so re-renders don't hit the service again."""
+    import hashlib
+    import time
+
+    voice, rate = v.get("voice", "th-TH-NiwatNeural"), v.get("rate", "+0%")
+    use_azure = bool(os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"))
+    provider = "azure" if use_azure else "edge-tts"
+    key = hashlib.sha1(json.dumps([provider, text, voice, rate, v.get("pitch", 1.0)],
+                                  ensure_ascii=False).encode()).hexdigest()[:16]
+    cached_wav, cached_meta = CACHE_DIR / f"{key}.wav", CACHE_DIR / f"{key}.json"
+    if cached_wav.exists() and cached_meta.exists():
+        meta = json.loads(cached_meta.read_text(encoding="utf-8"))
+        return read_pcm(cached_wav), meta["words"], provider, meta["method"]
+
+    raw = tmp / (f"{tag}.raw.wav" if use_azure else f"{tag}.raw.mp3")
+    pitch = float(v.get("pitch", 1.0))
+    # edge-tts: Premwadee refuses some sentences repeatably (service-side). After retries,
+    # fall back to Niwat with extra pitch for that line only. Azure has no such fallback.
+    attempts = [(voice, rate, pitch)] * 3
+    if not use_azure and voice != "th-TH-NiwatNeural":
+        attempts += [("th-TH-NiwatNeural", rate, round(pitch * 1.22, 3))] * 2
+    for i, (vv, rr, pp) in enumerate(attempts):
+        try:
+            words = tts_azure(text, vv, rr, raw) if use_azure else tts_edge(text, vv, rr, raw)
+            if vv != voice:
+                print(f"warning: line {tag} fell back to {vv} x{pp}", file=sys.stderr)
+            pitch = pp
+            break
+        except Exception as e:
+            if i == len(attempts) - 1:
+                raise
+            print(f"TTS failed for line {tag} on {vv} ({type(e).__name__}); retrying", file=sys.stderr)
+            time.sleep(2 ** min(i, 3))
+    if not words:
+        print(f"warning: no word boundaries for line {tag}; captions use even spacing", file=sys.stderr)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    method = pitch_shift(raw, cached_wav, pitch)
+    cached_meta.write_text(json.dumps({"words": words, "method": method, "text": text}, ensure_ascii=False),
+                           encoding="utf-8")
+    return read_pcm(cached_wav), words, provider, method
+
+
+def write_wav(samples: np.ndarray, path: Path) -> None:
+    pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16).tobytes()
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "s16le", "-ac", "1",
+                    "-ar", str(SAMPLE_RATE), "-i", "-", str(path)], input=pcm, check=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -215,42 +280,70 @@ def main() -> None:
     story = json.loads(Path(args.story).read_text(encoding="utf-8"))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    text = " ".join(story["lines"])
-    voice, rate = story.get("voice", "th-TH-NiwatNeural"), story.get("rate", "+0%")
+    lines, voices = normalize_story(story)
+    gap = float(story.get("gap", 0.25))
 
+    track: list[np.ndarray] = []
+    spans: list[tuple[str, int, int]] = []  # speaker, start sample, end sample
+    line_meta, captions = [], []
+    cursor = 0
+    provider = method = ""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        if os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"):
-            provider, raw = "azure", tmp / "raw.wav"
-            words = tts_azure(text, voice, rate, raw)
-        else:
-            provider, raw = "edge-tts", tmp / "raw.mp3"
-            words = tts_edge(text, voice, rate, raw)
-        if not words:
-            print("warning: TTS returned no word boundaries; captions use even spacing", file=sys.stderr)
+        for i, ln in enumerate(lines):
+            v = voices[ln["speaker"]]
+            seg, words, provider, method = synth_line(ln["text"], v, tmp, f"{i:03d}")
+            t0 = cursor / SAMPLE_RATE
+            seg_dur = len(seg) / SAMPLE_RATE
+            speech_end = words[-1]["end"] if words else seg_dur
+            for c in build_captions([ln["text"]], words, speech_end):
+                c["startFrame"] += int(round(t0 * FPS))
+                c["endFrame"] += int(round(t0 * FPS))
+                c["speaker"] = ln["speaker"]
+                captions.append(c)
+            line_meta.append({"id": ln["id"], "speaker": ln["speaker"], "text": ln["text"],
+                              "startFrame": int(round(t0 * FPS)),
+                              "endFrame": int(round((t0 + seg_dur) * FPS))})
+            spans.append((ln["speaker"], cursor, cursor + len(seg)))
+            track.append(seg)
+            cursor += len(seg)
+            pad = np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32)
+            track.append(pad)
+            cursor += len(pad)
 
-        shifted = tmp / "shifted.wav"
-        method = pitch_shift(raw, shifted, float(story.get("pitch", 1.0)))
+        full = np.concatenate(track + [np.zeros(int(TAIL_SECONDS * SAMPLE_RATE), dtype=np.float32)])
+        raw_wav = tmp / "full.wav"
+        write_wav(full, raw_wav)
         voice_wav = out / "voice.wav"
-        pad_tail_and_normalize(shifted, voice_wav)
+        ffmpeg("-i", str(raw_wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ac", "1",
+               "-ar", str(SAMPLE_RATE), str(voice_wav))
 
-    samples = read_pcm(voice_wav)
-    duration = len(samples) / SAMPLE_RATE
+    for a, b in zip(captions, captions[1:]):  # captions never overlap across lines
+        a["endFrame"] = min(a["endFrame"], b["startFrame"])
+
+    duration = len(full) / SAMPLE_RATE
     n_frames = int(np.ceil(duration * FPS))
-    speech_end = words[-1]["end"] if words else duration - TAIL_SECONDS
+    mouth = {}
+    for spk in sorted({s for s, _, _ in spans}):
+        own = np.zeros_like(full)
+        for s, a, b in spans:
+            if s == spk:
+                own[a:b] = full[a:b]
+        mouth[spk] = mouth_envelope(own, n_frames)
 
     episode = {
         "id": story["id"],
+        "title": story.get("title", story["id"]),
         "fps": FPS,
         "durationInFrames": n_frames,
-        "tts": {"provider": provider, "voice": voice, "rate": rate,
-                "pitch": story.get("pitch", 1.0), "pitchMethod": method},
-        "captions": build_captions(story["lines"], words, speech_end),
-        "mouth": mouth_envelope(samples, n_frames),
+        "tts": {"provider": provider, "pitchMethod": method, "voices": voices},
+        "lines": line_meta,
+        "captions": captions,
+        "mouth": mouth,
     }
     (out / "episode.json").write_text(json.dumps(episode, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{provider} | pitch via {method} | {duration:.2f}s = {n_frames} frames | "
-          f"{len(episode['captions'])} caption phrases")
+    print(f"{story['id']} | {provider} | pitch via {method} | {duration:.2f}s = {n_frames} frames | "
+          f"{len(lines)} lines, {len(captions)} caption phrases")
 
 
 if __name__ == "__main__":
