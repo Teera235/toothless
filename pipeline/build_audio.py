@@ -284,6 +284,7 @@ def load_dotenv(path: Path = Path(".env")) -> None:
 
 
 def main() -> None:
+    load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
     ap.add_argument("--out", default="public/build")
