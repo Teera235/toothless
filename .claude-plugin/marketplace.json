@@ -1,0 +1,15 @@
+{
+  "name": "toothless",
+  "owner": { "name": "Teerathap Yaisungnoen" },
+  "metadata": { "description": "Toothless blocky-shorts studio", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "toothless-studio",
+      "description": "Idea to published Short for a code-rendered Thai kids' cartoon channel: IDEATE, SCRIPT, PRODUCE, QA, PUBLISH, LEARN.",
+      "version": "0.1.0",
+      "source": "./studio",
+      "author": { "name": "Teerathap Yaisungnoen" },
+      "tags": ["video", "remotion", "shorts", "content-pipeline", "thai"]
+    }
+  ]
+}
