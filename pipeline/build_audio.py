@@ -271,6 +271,18 @@ def write_wav(samples: np.ndarray, path: Path) -> None:
                     "-ar", str(SAMPLE_RATE), "-i", "-", str(path)], input=pcm, check=True)
 
 
+def load_dotenv(path: Path = Path(".env")) -> None:
+    """Minimal .env reader (KEY=value lines); real environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if v.strip() and k.strip() not in os.environ:
+                os.environ[k.strip()] = v.strip().strip('"').strip("'")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
