@@ -1,0 +1,11 @@
+{
+  "kind": "pet",
+  "id": "cand-d",
+  "label": "D",
+  "role": "หมาบล็อก เพื่อนคู่ใจ",
+  "colors": {
+    "body": "#f1d6a8", "patch": "#c98b4f", "ears": "#9a6236", "nose": "#2a1d1a",
+    "eyes": "#1b1b2b", "collar": "#e8505b", "bell": "#ffcf33", "outline": "#1b1b2b"
+  },
+  "scale": 1.15
+}

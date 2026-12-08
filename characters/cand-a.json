@@ -1,0 +1,15 @@
+{
+  "id": "cand-a",
+  "label": "A",
+  "role": "ตัวเอก / คนเล่าเรื่อง",
+  "colors": {
+    "skin": "#f2c49b", "shirt": "#ff8c42", "pants": "#f3e6c8", "shoes": "#5a3d2b",
+    "outline": "#1b1b2b", "eyes": "#1b1b2b", "mouth": "#8a3340"
+  },
+  "size": { "leg": [0.42, 0.78, 0.42], "torso": [0.98, 0.92, 0.56], "arm": [0.36, 0.88, 0.36], "head": [0.86, 0.86, 0.86] },
+  "face": { "eyes": "square", "cheeks": "#ff9aa2" },
+  "accessories": [
+    { "type": "hood", "color": "#ff8c42" },
+    { "type": "sprout", "color": "#5fd068", "stem": "#3e9e4a" }
+  ]
+}

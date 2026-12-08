@@ -1,21 +1,11 @@
 {
   "id": "test-hero",
-  "note": "ตัวละครชั่วคราวสำหรับทดสอบ pipeline เท่านั้น ตัวจริงจะออกแบบในงานแรกข้อ 3 (ชื่อ TBD)",
+  "note": "ตัวละครชั่วคราวสำหรับคลิปทดสอบ pipeline เท่านั้น",
   "colors": {
-    "skin": "#f2c49b",
-    "shirt": "#f2668b",
-    "pants": "#6a4fc1",
-    "shoes": "#2a2a3a",
-    "cap": "#35c0e6",
-    "outline": "#1b1b2b",
-    "eyes": "#1b1b2b",
-    "mouth": "#7a2e3a"
+    "skin": "#f2c49b", "shirt": "#f2668b", "pants": "#6a4fc1", "shoes": "#2a2a3a",
+    "outline": "#1b1b2b", "eyes": "#1b1b2b", "mouth": "#7a2e3a"
   },
-  "size": {
-    "leg": [0.42, 0.85, 0.42],
-    "torso": [1.0, 1.0, 0.55],
-    "arm": [0.36, 0.95, 0.36],
-    "head": [0.82, 0.82, 0.82]
-  },
-  "accessory": "cap"
+  "size": { "leg": [0.42, 0.85, 0.42], "torso": [1.0, 1.0, 0.55], "arm": [0.36, 0.95, 0.36], "head": [0.82, 0.82, 0.82] },
+  "face": { "eyes": "tall" },
+  "accessories": [{ "type": "cap", "color": "#35c0e6" }]
 }

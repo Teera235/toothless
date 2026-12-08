@@ -1,0 +1,15 @@
+{
+  "id": "cand-c",
+  "label": "C",
+  "role": "น้องเล็ก ช่างสงสัย",
+  "colors": {
+    "skin": "#f7d6b5", "shirt": "#ffd23f", "pants": "#4fa3e0", "shoes": "#e8505b",
+    "outline": "#1b1b2b", "eyes": "#1b1b2b", "mouth": "#8a3340"
+  },
+  "size": { "leg": [0.38, 0.55, 0.38], "torso": [0.86, 0.74, 0.5], "arm": [0.3, 0.72, 0.3], "head": [0.9, 0.9, 0.9] },
+  "face": { "eyes": "tall", "cheeks": "#ff9aa2" },
+  "accessories": [
+    { "type": "bow", "color": "#ff5c8a" },
+    { "type": "backpack", "color": "#5ad1a8", "flap": "#2f9e7f" }
+  ]
+}

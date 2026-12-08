@@ -1,0 +1,16 @@
+{
+  "id": "cand-b",
+  "label": "B",
+  "role": "เพื่อนตัวสูง ใจดี ช่างคิด",
+  "colors": {
+    "skin": "#c98d63", "shirt": "#9b8cf2", "pants": "#3b4a6b", "shoes": "#20232f",
+    "outline": "#1b1b2b", "eyes": "#1b1b2b", "mouth": "#6b2a33"
+  },
+  "size": { "leg": [0.44, 1.05, 0.44], "torso": [1.02, 1.12, 0.56], "arm": [0.36, 1.08, 0.36], "head": [0.8, 0.84, 0.8] },
+  "face": { "eyes": "sleepy" },
+  "accessories": [
+    { "type": "fringe", "color": "#3a2a24" },
+    { "type": "glasses", "color": "#1b1b2b" },
+    { "type": "scarf", "color": "#ffc93c", "stripe": "#2ec4b6" }
+  ]
+}

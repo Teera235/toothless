@@ -1,10 +1,13 @@
 import { Composition, staticFile } from "remotion";
 import { Episode, EpisodeProps } from "./Episode";
 import type { EpisodeData } from "./types";
+import { Lineup } from "./Lineup";
 
 const FPS = 30;
 
 export const Root: React.FC = () => (
+  <>
+  <Composition id="Lineup" component={Lineup} width={2400} height={1350} fps={FPS} durationInFrames={FPS * 6} />
   <Composition
     id="Episode"
     component={Episode}
@@ -20,4 +23,5 @@ export const Root: React.FC = () => (
       return { durationInFrames: episode.durationInFrames, props: { ...props, episode } };
     }}
   />
+  </>
 );
