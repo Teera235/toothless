@@ -41,7 +41,8 @@ export const Character: React.FC<{ cfg: CharacterConfig; pose: Pose; position?: 
         {[-legX, legX].map((x) => (
           <group key={x} position={[x, hipY, 0]}>
             <Block size={s.leg} color={c.pants} position={[0, -legH / 2, 0]} outlineColor={ol} />
-            <Block size={[s.leg[0] + 0.02, 0.18, s.leg[2] + 0.06]} color={c.shoes} position={[0, -legH + 0.09, 0.03]} outlineColor={ol} />
+            {/* shoe is larger than the leg on every side so no faces are coplanar (z-fighting) */}
+            <Block size={[s.leg[0] + 0.04, 0.18, s.leg[2] + 0.08]} color={c.shoes} position={[0, -legH + 0.1, 0.02]} outlineColor={ol} />
           </group>
         ))}
 
@@ -51,8 +52,9 @@ export const Character: React.FC<{ cfg: CharacterConfig; pose: Pose; position?: 
         {/* arms pivot at the shoulder */}
         {([[-armX, pose.armL], [armX, pose.armR]] as const).map(([x, rot]) => (
           <group key={x} position={[x, shoulderY - 0.05, 0]} rotation={[rot, 0, 0]}>
-            <Block size={s.arm} color={c.shirt} position={[0, -s.arm[1] * 0.25, 0]} outlineColor={ol} />
-            <Block size={[s.arm[0], s.arm[1] * 0.45, s.arm[2]]} color={c.skin} position={[0, -s.arm[1] * 0.72, 0]} outline={0.03} outlineColor={ol} />
+            {/* sleeve and hand must not overlap: coplanar faces z-fight and flicker */}
+            <Block size={[s.arm[0], s.arm[1] * 0.55, s.arm[2]]} color={c.shirt} position={[0, -s.arm[1] * 0.275, 0]} outlineColor={ol} />
+            <Block size={[s.arm[0] * 0.92, s.arm[1] * 0.45, s.arm[2] * 0.92]} color={c.skin} position={[0, -s.arm[1] * 0.775, 0]} outline={0.03} outlineColor={ol} />
           </group>
         ))}
 

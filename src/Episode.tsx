@@ -26,7 +26,9 @@ function buildShots(ep: EpisodeData): Shot[] {
     // setup: slow drift across the square
     { from: hookEnd, to: twist, pos: [[0.4, 2.3, 6.2], [-1.2, 2.0, 5.4]], target: [[0, 1.9, 0], [0, 1.6, 0]] },
     // turn: close on the face, then ease in for the whisper
-    { from: twist, to: end, pos: [[0.6, 2.7, 3.6], [0.3, 2.65, 2.7]], target: [[0, 2.45, 0], [0, 2.5, 0]] },
+    // 9:16 with fov 38 gives only ~22° horizontally: stay >= ~6.5 units away to keep the
+    // whole body plus the leaning shadow in frame after the spin
+    { from: twist, to: end, pos: [[1.4, 2.8, 7.6], [1.0, 2.3, 6.6]], target: [[0, 1.8, 0], [0, 1.3, 0.3]] },
   ];
 }
 

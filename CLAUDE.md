@@ -21,15 +21,17 @@
 
 ## Stack
 
-- Claude Code + skill สำหรับสร้างคลิป (กำลังรีเสิร์ช ดูหัวข้อ "งานแรก")
-- three.js: ฉาก ตัวละคร กล้อง
-- Headless Chrome (Puppeteer หรือ Playwright): render ทีละเฟรม
-- FFmpeg: รวมเฟรม เสียงพากย์ เสียงเอฟเฟกต์ ซับ
-- Edge TTS: เสียงพากย์ไทย `th-TH-NiwatNeural` / `th-TH-PremwadeeNeural` ปรับ pitch ได้ (คลิปอ้างอิงใช้ประมาณ ×1.38 ให้เป็นเสียงการ์ตูน)
-- Node.js + Python
-- ฟอนต์ซับ: Kanit (SIL OFL)
+เลือกตามรายงาน `research/reports/` และเจ้าของอนุมัติเมื่อ 2026-12-09
 
-รันทุกอย่างบน cloud เครื่องของเจ้าของช้า ห้ามออกแบบ pipeline ที่ต้อง render บนเครื่องเขา
+- Claude Code + story skill ที่เขียนเอง (ไม่ใช้ skill ภายนอกเป็นฐาน)
+- Remotion 4.0.549 (pin ไว้) + `@remotion/three` + React Three Fiber: ฉาก ตัวละคร กล้อง render ทีละเฟรมแบบ deterministic รวมเสียงและวาดซับ
+- ตัวละครเป็นกล่องในโค้ด อ่านค่าจาก `characters/*.json` ใช้ rigid rig + toon material + inverted-hull outline
+- เสียงพากย์ไทย: Azure AI Speech `th-TH-NiwatNeural` / `th-TH-PremwadeeNeural` สำหรับคลิปที่โพสต์จริง (ToS เชิงพาณิชย์) ช่วง prototype ใช้ edge-tts ได้ `pipeline/build_audio.py` สลับให้อัตโนมัติถ้ามี `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` ปรับ pitch ×1.38 แบบไม่เปลี่ยนความยาว
+- ซับ: วลีจากสคริปต์ (เว้นวรรค = ตัดวลี) จับเวลาจาก word boundary ของ TTS, PyThaiNLP ตัดวลีที่ยาวเกิน, ฟอนต์ Kanit (SIL OFL)
+- FFmpeg: แปลงเสียง loudnorm −14 LUFS ตรวจสเปกไฟล์
+- Node.js 22 + Python 3.12
+
+**Render บนเครื่องเจ้าของเป็นทางหลัก** (Apple M5 10-core, GPU 8-core, RAM 16 GB; เจ้าของเปลี่ยนจาก "cloud only" เมื่อ 2026-12-09) ใช้ `--gl=angle` ให้ Chrome ใช้ GPU ผ่าน Metal ทางสำรองที่เขียนไว้แล้ว: `pipeline/modal_render.py` (Modal) และ `.github/workflows/render.yml` (GitHub Actions; ณ 2026-12-09 บัญชี GitHub ติดล็อก billing จึงรันไม่ได้) ทั้งสองทางใช้ `--gl=swangle` เพราะไม่มี GPU
 
 ## สเปกคลิป
 
@@ -79,7 +81,7 @@ LOG.md           บันทึกสิ่งที่ลองแล้ว �
 ## งานแรก (ทำตามลำดับ)
 
 1. ~~ถามเจ้าของว่าจะตรวจ skill ภายนอก หรือเขียน pipeline เอง~~ → เจ้าของเลือก **ทั้งสองทาง** (2026-12-09): ตรวจ skill เพื่อเก็บไอเดียเท่านั้น ไม่รัน และเขียน pipeline เองคู่กันไป ก่อนเริ่มเขียนโค้ด ให้รีเสิร์ช tool/stack ทุกขั้นของ pipeline ก่อน (ผลอยู่ใน `/research`)
-2. ตั้ง pipeline ให้ render คลิปทดสอบ 10 วินาทีได้ครบ end-to-end: ฉาก ตัวละครหนึ่งตัว เสียงพากย์ไทย ซับ แล้วออกเป็น mp4
+2. (กำลังทำ, branch `feat/render-spike-10s`) ตั้ง pipeline ให้ render คลิปทดสอบ 10 วินาทีได้ครบ end-to-end: ฉาก ตัวละครหนึ่งตัว เสียงพากย์ไทย ซับ แล้วออกเป็น mp4
 3. ออกแบบตัวละครประจำ 2–3 ตัวให้เจ้าของเลือก
 4. ทำคลิปตัวอย่างเต็มความยาว 2 คลิป ให้เจ้าของดูแล้วปรับสไตล์
 

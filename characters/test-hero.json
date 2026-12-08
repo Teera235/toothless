@@ -3,10 +3,10 @@
   "note": "ตัวละครชั่วคราวสำหรับทดสอบ pipeline เท่านั้น ตัวจริงจะออกแบบในงานแรกข้อ 3 (ชื่อ TBD)",
   "colors": {
     "skin": "#f2c49b",
-    "shirt": "#2bb3a3",
-    "pants": "#3d4a8f",
+    "shirt": "#f2668b",
+    "pants": "#6a4fc1",
     "shoes": "#2a2a3a",
-    "cap": "#ff8a3d",
+    "cap": "#35c0e6",
     "outline": "#1b1b2b",
     "eyes": "#1b1b2b",
     "mouth": "#7a2e3a"
