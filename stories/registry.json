@@ -60,7 +60,7 @@
     {
       "id": "story-003",
       "title": "ตุ๊กตาลืมตาคืนวันศุกร์",
-      "status": "produced",
+      "status": "published",
       "pillar": "spooky-cute",
       "rule": "ทุกคืนวันศุกร์ เที่ยงคืน ตุ๊กตาทุกตัวลืมตา (มาซ่อมของเล่น; หมีคุมงานคือหมีของ A ตอนเด็ก)",
       "cast": [
@@ -72,7 +72,22 @@
       "files": {
         "script": "stories/story-003.json",
         "shots": "stories/story-003.md"
+      },
+      "published": {
+        "youtube": {
+          "url": "https://youtube.com/shorts/elYzNEHfjCg",
+          "at": "2026-12-09",
+          "visibility": "public",
+          "made_for_kids": true
+        }
       }
     }
-  ]
+  ],
+  "channel": {
+    "youtube": {
+      "name": "Toothless",
+      "handle": "@toothlesscartoonth",
+      "id": "UCXOaA1st36kzcQVofIwwNqA"
+    }
+  }
 }

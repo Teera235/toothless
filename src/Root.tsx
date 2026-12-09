@@ -2,11 +2,14 @@ import { Composition, staticFile } from "remotion";
 import { Episode, EpisodeProps } from "./Episode";
 import type { EpisodeData } from "./types";
 import { Lineup } from "./Lineup";
+import { Avatar, Banner } from "./Brand";
 
 const FPS = 30;
 
 export const Root: React.FC = () => (
   <>
+  <Composition id="Avatar" component={Avatar} width={800} height={800} fps={FPS} durationInFrames={1} />
+  <Composition id="Banner" component={Banner} width={2560} height={1440} fps={FPS} durationInFrames={1} />
   <Composition id="Lineup" component={Lineup} width={2400} height={1350} fps={FPS} durationInFrames={FPS * 6} />
   <Composition
     id="Episode"
