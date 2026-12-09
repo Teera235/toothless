@@ -2,22 +2,77 @@
   "note": "One entry per episode. status: pitched > picked > scripted > produced > qa-passed > approved > published > measured. 'rule' is the world rule used for originality checks.",
   "episodes": [
     {
-      "id": "test-001", "title": "เงาที่พูดได้ (spike 10 วิ)", "status": "produced", "pillar": "test",
-      "rule": "เงาของทุกคนพูดได้", "files": { "script": "stories/test-001.json" }
+      "id": "test-001",
+      "title": "เงาที่พูดได้ (spike 10 วิ)",
+      "status": "produced",
+      "pillar": "test",
+      "rule": "เงาของทุกคนพูดได้",
+      "files": {
+        "script": "stories/test-001.json"
+      }
     },
     {
-      "id": "story-001", "title": "ต้นไม้บนหัว", "status": "qa-passed", "pillar": "own-x",
+      "id": "story-001",
+      "title": "ต้นไม้บนหัว",
+      "status": "qa-passed",
+      "pillar": "own-x",
       "rule": "ทุกคนมีต้นไม้บนหัวที่โตตามความสุข (จริง ๆ โตจากความสุขที่ให้คนอื่น)",
-      "cast": ["A", "C", "B"], "duration_s": 66.5,
-      "known_issues": ["บรรทัด kite ของ C ใช้เสียง fallback Niwat", "loudness -15.1 LUFS (เป้า -14)"],
-      "files": { "script": "stories/story-001.json", "shots": "stories/story-001.md", "scene": "src/stories/Story001.tsx" }
+      "cast": [
+        "A",
+        "C",
+        "B"
+      ],
+      "duration_s": 66.5,
+      "known_issues": [
+        "บรรทัด kite ของ C ใช้เสียง fallback Niwat",
+        "loudness -15.1 LUFS (เป้า -14)"
+      ],
+      "files": {
+        "script": "stories/story-001.json",
+        "shots": "stories/story-001.md",
+        "scene": "src/stories/Story001.tsx"
+      }
     },
     {
-      "id": "story-002", "title": "พูดได้วันละคำ", "status": "qa-passed", "pillar": "pets",
+      "id": "story-002",
+      "title": "พูดได้วันละคำ",
+      "status": "qa-passed",
+      "pillar": "pets",
       "rule": "สัตว์เลี้ยงทุกตัวพูดได้วันละหนึ่งคำ (D เก็บคำทั้งปีไว้พูดทีเดียว)",
-      "cast": ["A", "D", "C", "B"], "duration_s": 69.4,
-      "known_issues": ["w2/w3 ใช้เสียง fallback", "ซับ 'ทั้งปี' ขึ้นจอสั้นกว่า 0.35 วิ", "loudness -15.5 LUFS"],
-      "files": { "script": "stories/story-002.json", "shots": "stories/story-002.md", "scene": "src/stories/Story002.tsx" }
+      "cast": [
+        "A",
+        "D",
+        "C",
+        "B"
+      ],
+      "duration_s": 69.4,
+      "known_issues": [
+        "w2/w3 ใช้เสียง fallback",
+        "ซับ 'ทั้งปี' ขึ้นจอสั้นกว่า 0.35 วิ",
+        "loudness -15.5 LUFS"
+      ],
+      "files": {
+        "script": "stories/story-002.json",
+        "shots": "stories/story-002.md",
+        "scene": "src/stories/Story002.tsx"
+      }
+    },
+    {
+      "id": "story-003",
+      "title": "ตุ๊กตาลืมตาคืนวันศุกร์",
+      "status": "scripted",
+      "pillar": "spooky-cute",
+      "rule": "ทุกคืนวันศุกร์ เที่ยงคืน ตุ๊กตาทุกตัวลืมตา (มาซ่อมของเล่น; หมีคุมงานคือหมีของ A ตอนเด็ก)",
+      "cast": [
+        "A",
+        "C",
+        "D"
+      ],
+      "duration_s": 174.3,
+      "files": {
+        "script": "stories/story-003.json",
+        "shots": "stories/story-003.md"
+      }
     }
   ]
 }

@@ -320,7 +320,8 @@ def main() -> None:
             spans.append((ln["speaker"], cursor, cursor + len(seg)))
             track.append(seg)
             cursor += len(seg)
-            pad = np.zeros(int(gap * SAMPLE_RATE), dtype=np.float32)
+            # per-line "pause" (seconds) adds a silent beat after the line (suspense, music-only moments)
+            pad = np.zeros(int((gap + float(ln.get("pause", 0))) * SAMPLE_RATE), dtype=np.float32)
             track.append(pad)
             cursor += len(pad)
 
