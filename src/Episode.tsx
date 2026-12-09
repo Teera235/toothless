@@ -6,6 +6,7 @@ import { CameraRig, type StoryDef } from "./stories/common";
 import { story001 } from "./stories/Story001";
 import { story002 } from "./stories/Story002";
 import { story003 } from "./stories/Story003";
+import { story004 } from "./stories/Story004";
 import { testStory } from "./stories/TestStory";
 import type { EpisodeData } from "./types";
 
@@ -17,6 +18,7 @@ const STORIES: Record<string, StoryDef> = {
   "story-001": story001,
   "story-002": story002,
   "story-003": story003,
+  "story-004": story004,
 };
 
 export const Episode: React.FC<EpisodeProps> = ({ episode, voiceFile }) => {
@@ -29,7 +31,7 @@ export const Episode: React.FC<EpisodeProps> = ({ episode, voiceFile }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: story.background }}>
-      <ThreeCanvas width={width} height={height} camera={{ fov: 38, near: 0.1, far: 120, position: [0, 3, 11] }}>
+      <ThreeCanvas width={width} height={height} camera={{ fov: story.fov ?? 38, near: 0.1, far: 120, position: [0, 3, 11] }}>
         <CameraRig shots={story.shots(tl)} shake={story.shake ? (f) => story.shake!(tl, f) : undefined} />
         <Scene tl={tl} />
       </ThreeCanvas>

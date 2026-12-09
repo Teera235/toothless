@@ -52,4 +52,6 @@ export type StoryDef = {
   /** camera shake amount 0..1 at a frame */
   shake?: (tl: Timeline, f: number) => number;
   background: string;
+  /** vertical field of view in degrees (default 38; 9:16 frames need ~52 to fit a full scene) */
+  fov?: number;
 };

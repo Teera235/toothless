@@ -269,6 +269,24 @@ def sfx(name: str, rng: np.random.Generator) -> np.ndarray:
             if k % 4 == 0:
                 place(out, bell(midi(n - 24), 1.6, 0.3), k * 0.3, 0.3)
         return out
+    if name == "wind":  # 3 s swelling gust
+        t = t_axis(3.0)
+        n = rng.standard_normal(len(t))
+        k = int(SR * 0.004)
+        n = np.convolve(n, np.ones(k) / k, mode="same")  # low-passed noise
+        return n * np.sin(np.pi * t / 3.0) ** 1.5 * 2.2
+    if name == "thunder":  # low rumble with a crack
+        t = t_axis(2.5)
+        n = rng.standard_normal(len(t))
+        k = int(SR * 0.01)
+        rumble = np.convolve(n, np.ones(k) / k, mode="same") * np.exp(-1.4 * t) * 4.0
+        crack = n * np.exp(-30 * t) * 0.5
+        return rumble + crack
+    if name == "bark":  # little cartoon woof
+        t = t_axis(0.18)
+        f = 520 * np.exp(-6 * t)
+        tone = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5
+        return tone * np.exp(-14 * t) * np.minimum(1, t / 0.01) * 0.6
     raise ValueError(f"unknown sfx '{name}'")
 
 

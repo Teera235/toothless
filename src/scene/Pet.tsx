@@ -17,6 +17,9 @@ export type PetPose = {
   /** head pitch, + looks down / - looks up */
   headPitch?: number;
   eyes?: "open" | "closed";
+  /** 0..1 glowing tail tip (story-004 legend) */
+  tailGlow?: number;
+  tailGlowColor?: string;
 };
 
 export const petRestPose: PetPose = { yaw: 0, bob: 0, tailWag: 0, headTilt: 0 };
@@ -52,6 +55,20 @@ export const Pet: React.FC<{ cfg: PetConfig; pose: PetPose; position?: Vec3 }> =
             {/* tail pivots at the rump */}
             <group position={[0, 0.66, -0.44]} rotation={[0.9 - sit * 0.9, pose.tailWag, 0]}>
               <Block size={[0.1, 0.1, 0.36]} color={c.patch} position={[0, 0, -0.18]} outline={0.02} outlineColor={ol} />
+              {(pose.tailGlow ?? 0) > 0.01 && (
+                <group position={[0, 0, -0.38]}>
+                  <mesh>
+                    <boxGeometry args={[0.13, 0.13, 0.13]} />
+                    <meshBasicMaterial color={pose.tailGlowColor ?? "#fff3a8"} toneMapped={false} />
+                  </mesh>
+                  {[0.28, 0.55, 0.95].map((r, i) => (
+                    <mesh key={r}>
+                      <sphereGeometry args={[r * (0.6 + 0.4 * (pose.tailGlow ?? 0)), 16, 12]} />
+                      <meshBasicMaterial color={pose.tailGlowColor ?? "#ffe27a"} transparent opacity={(0.32 - i * 0.09) * (pose.tailGlow ?? 0)} blending={2} depthWrite={false} toneMapped={false} />
+                    </mesh>
+                  ))}
+                </group>
+              )}
             </group>
 
             {/* head */}

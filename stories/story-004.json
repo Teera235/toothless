@@ -1,0 +1,366 @@
+{
+  "id": "story-004",
+  "title": "ทำไมหมาถึงกระดิกหาง",
+  "voices": {
+    "A": {
+      "voice": "th-TH-NiwatNeural",
+      "rate": "+8%",
+      "pitch": 1.38
+    }
+  },
+  "gap": 0.32,
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "A",
+      "text": "รู้ไหม ทำไมหมาถึงกระดิกหาง ทุกครั้งที่เห็นคนที่มันรัก",
+      "pause": 0.3
+    },
+    {
+      "id": "long",
+      "speaker": "A",
+      "text": "นานมาแล้ว ตอนที่โลกยังไม่มีไฟฟ้า หางของหมาทุกตัว เรืองแสงได้",
+      "pause": 0.18
+    },
+    {
+      "id": "guide",
+      "speaker": "A",
+      "text": "ทุกคืน หมาจะเดินนำคนกลับบ้าน ด้วยแสงจากปลายหาง",
+      "pause": 0.12
+    },
+    {
+      "id": "small",
+      "speaker": "A",
+      "text": "แต่มีหมาตัวหนึ่ง หางของมันสว่างน้อยที่สุดในหมู่บ้าน",
+      "pause": 0.12
+    },
+    {
+      "id": "laugh",
+      "speaker": "A",
+      "text": "หมาตัวอื่นบอกว่า แสงแค่นั้น นำทางใครไม่ได้หรอก",
+      "pause": 0.12
+    },
+    {
+      "id": "boy",
+      "speaker": "A",
+      "text": "มันเลยได้นำทางแค่เด็กคนเดียว เด็กที่กลัวความมืดที่สุดในหมู่บ้าน",
+      "pause": 0.24
+    },
+    {
+      "id": "storm",
+      "speaker": "A",
+      "text": "จนคืนหนึ่ง พายุใหญ่พัดเข้ามา",
+      "pause": 0.3
+    },
+    {
+      "id": "out",
+      "speaker": "A",
+      "text": "ลมแรงจนแสงจากหางทุกตัวดับหมด",
+      "pause": 0.36
+    },
+    {
+      "id": "lost",
+      "speaker": "A",
+      "text": "ทั้งหมู่บ้านมืดสนิท คนที่ออกไปหาของในป่า กลับบ้านไม่ได้",
+      "pause": 0.24
+    },
+    {
+      "id": "left",
+      "speaker": "A",
+      "text": "เหลือแสงเดียวที่ยังไม่ดับ แสงเล็กๆ จากหางของมัน",
+      "pause": 0.18
+    },
+    {
+      "id": "saved",
+      "speaker": "A",
+      "text": "เพราะมันใช้แสงทีละนิด จนแสงยังเหลือเต็มหาง",
+      "pause": 0.18
+    },
+    {
+      "id": "run",
+      "speaker": "A",
+      "text": "มันวิ่งเข้าป่า แล้วกระดิกหางแรงที่สุด ยิ่งกระดิก แสงก็ยิ่งสาดไปไกล",
+      "pause": 0.12
+    },
+    {
+      "id": "follow",
+      "speaker": "A",
+      "text": "คนหลงทางทีละคน เดินตามแสงนั้นกลับมา",
+      "pause": 0.3
+    },
+    {
+      "id": "dawn",
+      "speaker": "A",
+      "text": "มันกระดิกหางจนรุ่งเช้า จนคนสุดท้ายถึงบ้าน",
+      "pause": 0.18
+    },
+    {
+      "id": "gone",
+      "speaker": "A",
+      "text": "แต่แสงที่หางของมัน ก็ดับไปตลอดกาล",
+      "pause": 0.3
+    },
+    {
+      "id": "meaning",
+      "speaker": "A",
+      "text": "ตั้งแต่วันนั้น หมาทุกตัวกระดิกหางให้คนที่มันรัก เพื่อบอกว่า ฉันอยู่ตรงนี้ ตามฉันมา",
+      "pause": 0.1
+    },
+    {
+      "id": "twist",
+      "speaker": "A",
+      "text": "ส่วนเด็กที่กลัวความมืดคนนั้น คือคุณทวดของฉันเอง",
+      "pause": 0.1
+    },
+    {
+      "id": "blink",
+      "speaker": "A",
+      "text": "และบางคืนที่ไฟดับ ฉันว่าฉันเห็นปลายหางของหมาฉัน กะพริบนิดหนึ่ง",
+      "pause": 0.24
+    }
+  ],
+  "music": [
+    {
+      "from": "hook",
+      "mood": "warm"
+    },
+    {
+      "from": "long",
+      "mood": "magic"
+    },
+    {
+      "from": "laugh",
+      "mood": "soft"
+    },
+    {
+      "from": "storm",
+      "mood": "tense"
+    },
+    {
+      "from": "left",
+      "mood": "soft"
+    },
+    {
+      "from": "run",
+      "mood": "busy"
+    },
+    {
+      "from": "follow",
+      "mood": "magic"
+    },
+    {
+      "from": "gone",
+      "mood": "soft"
+    },
+    {
+      "from": "meaning",
+      "mood": "warm"
+    },
+    {
+      "from": "blink",
+      "mood": "spooky"
+    }
+  ],
+  "sfx": [
+    {
+      "at": "hook",
+      "offset": 0.05,
+      "sound": "jingle"
+    },
+    {
+      "at": "hook",
+      "offset": 0.1,
+      "sound": "steps",
+      "gain": 0.6
+    },
+    {
+      "at": "hook",
+      "offset": 1.6,
+      "sound": "bark",
+      "gain": 0.8
+    },
+    {
+      "at": "long",
+      "offset": -0.3,
+      "sound": "whoosh",
+      "gain": 0.6
+    },
+    {
+      "at": "long",
+      "offset": 0.4,
+      "sound": "sparkle",
+      "gain": 0.6
+    },
+    {
+      "at": "guide",
+      "offset": 0.2,
+      "sound": "steps",
+      "gain": 0.5
+    },
+    {
+      "at": "laugh",
+      "offset": 0.2,
+      "sound": "bark"
+    },
+    {
+      "at": "laugh",
+      "offset": 0.6,
+      "sound": "bark",
+      "gain": 0.8
+    },
+    {
+      "at": "laugh",
+      "offset": 1.1,
+      "sound": "bark"
+    },
+    {
+      "at": "laugh",
+      "offset": 1.6,
+      "sound": "bark",
+      "gain": 0.7
+    },
+    {
+      "at": "storm",
+      "offset": 0.0,
+      "sound": "wind",
+      "gain": 1.0
+    },
+    {
+      "at": "storm",
+      "offset": 0.3,
+      "sound": "thunder",
+      "gain": 1.1
+    },
+    {
+      "at": "out",
+      "offset": 0.0,
+      "sound": "wind",
+      "gain": 0.9
+    },
+    {
+      "at": "out",
+      "offset": 0.27,
+      "sound": "switch",
+      "gain": 0.6
+    },
+    {
+      "at": "out",
+      "offset": 0.67,
+      "sound": "switch",
+      "gain": 0.6
+    },
+    {
+      "at": "out",
+      "offset": 1.07,
+      "sound": "switch",
+      "gain": 0.6
+    },
+    {
+      "at": "out",
+      "offset": 1.47,
+      "sound": "switch",
+      "gain": 0.6
+    },
+    {
+      "at": "lost",
+      "offset": 0.0,
+      "sound": "wind",
+      "gain": 0.6
+    },
+    {
+      "at": "lost",
+      "offset": 1.2,
+      "sound": "thunder",
+      "gain": 0.6
+    },
+    {
+      "at": "left",
+      "offset": 0.4,
+      "sound": "sparkle",
+      "gain": 0.4
+    },
+    {
+      "at": "saved",
+      "offset": 0.3,
+      "sound": "magic_up",
+      "gain": 0.8
+    },
+    {
+      "at": "run",
+      "offset": 0.1,
+      "sound": "steps",
+      "gain": 0.9
+    },
+    {
+      "at": "run",
+      "offset": 0.3,
+      "sound": "jingle",
+      "gain": 0.7
+    },
+    {
+      "at": "follow",
+      "offset": 0.0,
+      "sound": "magic_up",
+      "gain": 0.8
+    },
+    {
+      "at": "follow",
+      "offset": 0.4,
+      "sound": "sparkle",
+      "gain": 0.7
+    },
+    {
+      "at": "follow",
+      "offset": 1.0,
+      "sound": "steps",
+      "gain": 0.5
+    },
+    {
+      "at": "dawn",
+      "offset": 0.5,
+      "sound": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": "gone",
+      "offset": 0.9,
+      "sound": "sad",
+      "gain": 0.6
+    },
+    {
+      "at": "meaning",
+      "offset": -0.3,
+      "sound": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "at": "meaning",
+      "offset": 0.3,
+      "sound": "jingle"
+    },
+    {
+      "at": "meaning",
+      "offset": 1.4,
+      "sound": "bark",
+      "gain": 0.6
+    },
+    {
+      "at": "twist",
+      "offset": -0.3,
+      "sound": "whoosh",
+      "gain": 0.4
+    },
+    {
+      "at": "blink",
+      "offset": 0.25,
+      "sound": "switch",
+      "gain": 0.9
+    },
+    {
+      "at": "blink",
+      "offset": 2.6,
+      "sound": "sparkle",
+      "gain": 0.5
+    }
+  ]
+}
