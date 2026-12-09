@@ -5,6 +5,7 @@ import { Timeline } from "./lib/timeline";
 import { CameraRig, type StoryDef } from "./stories/common";
 import { story001 } from "./stories/Story001";
 import { story002 } from "./stories/Story002";
+import { story003 } from "./stories/Story003";
 import { testStory } from "./stories/TestStory";
 import type { EpisodeData } from "./types";
 
@@ -15,6 +16,7 @@ const STORIES: Record<string, StoryDef> = {
   "test-001": testStory,
   "story-001": story001,
   "story-002": story002,
+  "story-003": story003,
 };
 
 export const Episode: React.FC<EpisodeProps> = ({ episode, voiceFile }) => {

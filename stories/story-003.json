@@ -45,7 +45,7 @@
     {
       "id": "heard",
       "speaker": "C",
-      "text": "หนูได้ยินเสียงเดิน ตุ๊บ ตุ๊บ ทั้งคืนเลยนะ"
+      "text": "หนูได้ยินเสียงเดินตุ๊บตุ๊บ ทั้งคืนเลยนะ"
     },
     {
       "id": "notme",
@@ -111,36 +111,36 @@
     {
       "id": "eyes",
       "speaker": "A",
-      "text": "ดวงตาเล็ก ๆ เป็นสิบคู่ ลืมขึ้นพร้อมกัน ในความมืด",
+      "text": "ดวงตาเล็กๆ เป็นสิบคู่ ลืมขึ้นพร้อมกัน ในความมืด",
       "pause": 0.83
     },
     {
       "id": "walk",
       "speaker": "A",
-      "text": "พวกมันค่อย ๆ ปีนลงจากชั้น แล้วเดินตรงมาที่เตียง"
+      "text": "พวกมันค่อยๆ ปีนลงจากชั้น แล้วเดินตรงมาที่เตียง"
     },
     {
       "id": "prints",
       "speaker": "A",
-      "text": "รอยเท้าเล็ก ๆ บนแป้ง ใกล้เข้ามาเรื่อย ๆ",
+      "text": "รอยเท้าเล็กๆ บนแป้ง ใกล้เข้ามาเรื่อย ๆ",
       "pause": 0.66
     },
     {
       "id": "growl",
       "speaker": "A",
-      "text": "หมาของฉันขู่เบา ๆ ฉันกลั้นหายใจ แล้วเปิดไฟฉาย",
+      "text": "หมาของฉันขู่เบาๆ ฉันกลั้นหายใจ แล้วเปิดไฟฉาย",
       "pause": 0.66
     },
     {
       "id": "freeze",
       "speaker": "A",
-      "text": "ตุ๊กตาทุกตัวหยุดนิ่ง ตาค้าง เหมือนโดนจับได้",
+      "text": "ตุ๊กตาทุกตัวหยุดนิ่งตาค้าง เหมือนโดนจับได้",
       "pause": 0.83
     },
     {
       "id": "needle",
       "speaker": "A",
-      "text": "แล้วตุ๊กตากระต่าย ก็ค่อย ๆ ชูเข็มกับด้ายขึ้นมา"
+      "text": "แล้วตุ๊กตากระต่าย ก็ค่อยๆ ชูเข็มกับด้ายขึ้นมา"
     },
     {
       "id": "repair",
@@ -157,7 +157,7 @@
     {
       "id": "lead",
       "speaker": "A",
-      "text": "และตัวที่คุมงานทั้งหมด คือตุ๊กตาหมีตัวเก่า สีซีด ๆ"
+      "text": "และตัวที่คุมงานทั้งหมด คือตุ๊กตาหมีตัวเก่า สีซีดๆ"
     },
     {
       "id": "problem",
@@ -199,13 +199,13 @@
     {
       "id": "mine",
       "speaker": "A",
-      "text": "ตอนนั้นเอง ฉันถึงจำได้ มันคือหมีของฉัน ตอนเด็ก ที่ฉันยกให้น้องไป",
+      "text": "ตอนนั้นเอง ฉันถึงจำได้ มันคือหมีของฉันตอนเด็ก ที่ฉันยกให้น้องไป",
       "pause": 0.55
     },
     {
       "id": "remember",
       "speaker": "A",
-      "text": "และฉันเพิ่งนึกออกว่า ตอนเด็ก ของเล่นของฉัน ไม่เคยพังนานเลย"
+      "text": "และฉันเพิ่งนึกออกว่า ตอนเด็กของเล่นของฉัน ไม่เคยพังนานเลย"
     },
     {
       "id": "together",
@@ -241,6 +241,299 @@
       "id": "end",
       "speaker": "A",
       "text": "ถ้าเช้าวันเสาร์ ของเล่นของคุณย้ายที่ อย่าเพิ่งเปิดไฟดูนะ"
+    }
+  ],
+  "music": [
+    {
+      "from": "hook",
+      "mood": "spooky"
+    },
+    {
+      "from": "doubt",
+      "mood": "curious"
+    },
+    {
+      "from": "plan",
+      "mood": "bright"
+    },
+    {
+      "from": "quiet",
+      "mood": "spooky"
+    },
+    {
+      "from": "walk",
+      "mood": "tense"
+    },
+    {
+      "from": "needle",
+      "mood": "busy"
+    },
+    {
+      "from": "problem",
+      "mood": "soft"
+    },
+    {
+      "from": "bearlook",
+      "mood": "warm"
+    },
+    {
+      "from": "together",
+      "mood": "magic"
+    },
+    {
+      "from": "back",
+      "mood": "bright"
+    },
+    {
+      "from": "end",
+      "mood": "spooky"
+    }
+  ],
+  "sfx": [
+    {
+      "at": "hook",
+      "offset": 0.47,
+      "sound": "click",
+      "gain": 0.9
+    },
+    {
+      "at": "hook",
+      "offset": 0.77,
+      "sound": "click",
+      "gain": 0.9
+    },
+    {
+      "at": "hook",
+      "offset": 1.07,
+      "sound": "click",
+      "gain": 0.9
+    },
+    {
+      "at": "hook",
+      "offset": 1.37,
+      "sound": "click",
+      "gain": 0.9
+    },
+    {
+      "at": "hook",
+      "offset": 1.67,
+      "sound": "click",
+      "gain": 0.9
+    },
+    {
+      "at": "robot",
+      "offset": 0.3,
+      "sound": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": "bunny",
+      "offset": 0.3,
+      "sound": "sparkle",
+      "gain": 0.5
+    },
+    {
+      "at": "heard",
+      "offset": 1.2,
+      "sound": "steps",
+      "gain": 0.6
+    },
+    {
+      "at": "week2",
+      "offset": 0.2,
+      "sound": "boing",
+      "gain": 0.6
+    },
+    {
+      "at": "week3",
+      "offset": 0.3,
+      "sound": "creak",
+      "gain": 0.8
+    },
+    {
+      "at": "sniff",
+      "offset": 1.4,
+      "sound": "creak",
+      "gain": 0.5
+    },
+    {
+      "at": "fail",
+      "offset": 1.0,
+      "sound": "sad",
+      "gain": 0.5
+    },
+    {
+      "at": "fail2",
+      "offset": 0.6,
+      "sound": "sparkle",
+      "gain": 0.6
+    },
+    {
+      "at": "trap",
+      "offset": 0.5,
+      "sound": "jingle"
+    },
+    {
+      "at": "coffee",
+      "offset": 0.8,
+      "sound": "pop"
+    },
+    {
+      "at": "quiet",
+      "offset": 0.0,
+      "sound": "tick"
+    },
+    {
+      "at": "quiet",
+      "offset": 1.0,
+      "sound": "tick"
+    },
+    {
+      "at": "quiet",
+      "offset": 2.0,
+      "sound": "tick"
+    },
+    {
+      "at": "quiet",
+      "offset": 3.0,
+      "sound": "tick"
+    },
+    {
+      "at": "midnight",
+      "offset": 1.0,
+      "sound": "clock",
+      "gain": 1.2
+    },
+    {
+      "at": "eyes",
+      "offset": 0.13,
+      "sound": "click"
+    },
+    {
+      "at": "eyes",
+      "offset": 0.23,
+      "sound": "click"
+    },
+    {
+      "at": "eyes",
+      "offset": 0.33,
+      "sound": "click"
+    },
+    {
+      "at": "eyes",
+      "offset": 0.43,
+      "sound": "click"
+    },
+    {
+      "at": "walk",
+      "offset": 0.3,
+      "sound": "steps",
+      "gain": 0.8
+    },
+    {
+      "at": "prints",
+      "offset": 0.0,
+      "sound": "steps",
+      "gain": 0.9
+    },
+    {
+      "at": "growl",
+      "offset": 0.0,
+      "sound": "growl",
+      "gain": 1.0
+    },
+    {
+      "at": "freeze",
+      "offset": -0.35,
+      "sound": "switch",
+      "gain": 1.0
+    },
+    {
+      "at": "needle",
+      "offset": 0.5,
+      "sound": "boing",
+      "gain": 0.7
+    },
+    {
+      "at": "work",
+      "offset": 0.0,
+      "sound": "weld",
+      "gain": 0.8
+    },
+    {
+      "at": "work",
+      "offset": 1.6,
+      "sound": "pop"
+    },
+    {
+      "at": "work",
+      "offset": 2.6,
+      "sound": "pop"
+    },
+    {
+      "at": "problem",
+      "offset": 0.6,
+      "sound": "sad",
+      "gain": 0.5
+    },
+    {
+      "at": "mine",
+      "offset": 0.0,
+      "sound": "whoosh",
+      "gain": 0.6
+    },
+    {
+      "at": "remember",
+      "offset": 1.0,
+      "sound": "sparkle",
+      "gain": 0.6
+    },
+    {
+      "at": "together",
+      "offset": 0.0,
+      "sound": "whoosh",
+      "gain": 0.4
+    },
+    {
+      "at": "play",
+      "offset": 0.0,
+      "sound": "magic_up",
+      "gain": 0.8
+    },
+    {
+      "at": "play",
+      "offset": 0.3,
+      "sound": "musicbox",
+      "gain": 1.3
+    },
+    {
+      "at": "back",
+      "offset": 0.1,
+      "sound": "steps",
+      "gain": 0.8
+    },
+    {
+      "at": "back",
+      "offset": 1.6,
+      "sound": "pop"
+    },
+    {
+      "at": "wake",
+      "offset": 0.4,
+      "sound": "giggle",
+      "gain": 0.6
+    },
+    {
+      "at": "shh",
+      "offset": 1.5,
+      "sound": "sparkle",
+      "gain": 0.4
+    },
+    {
+      "at": "end",
+      "offset": 2.8,
+      "sound": "click",
+      "gain": 1.0
     }
   ]
 }

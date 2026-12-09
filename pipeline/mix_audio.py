@@ -96,6 +96,12 @@ MOODS = {
     "soft": (100, ["Am", "F", "C", "Em"], {"marimba": 0.0, "bass": 0.5, "shaker": 0.0, "pad": 0.9, "bell_sparse": 0.6}),
     "magic": (100, ["F", "G", "Em", "Am"], {"marimba": 0.0, "bass": 0.6, "shaker": 0.0, "pad": 0.9, "bell_arp": 1.0}),
     "warm": (100, ["F", "C", "G", "C"], {"marimba": 0.7, "bass": 0.8, "shaker": 0.5, "pad": 0.6, "bell_sparse": 0.4}),
+    # night: low drone + sparse minor music-box notes, no rhythm
+    "spooky": (100, ["Am", "Dm", "Am", "Em"], {"pad": 0.7, "bell_sparse": 0.5, "drone": 1.0}),
+    # suspense: heartbeat-like low pulse under the drone
+    "tense": (100, ["Am", "Am", "Dm", "Em"], {"pad": 0.5, "drone": 1.0, "pulse": 1.0}),
+    # workshop: busy, playful pizzicato
+    "busy": (112, ["C", "Am", "F", "G"], {"marimba": 1.0, "bass": 0.7, "shaker": 0.8}),
 }
 
 
@@ -125,6 +131,11 @@ def music_track(mood: str, dur: float, rng: np.random.Generator) -> np.ndarray:
             for k in range(8):
                 note = ch[arp[(k + b) % 8]] + 24
                 place(out, bell(midi(note), 1.4), t0 + k * beat / 2, 0.16 * layers["bell_arp"])
+        if layers.get("drone"):
+            place(out, pad([midi(ch[0] - 24), midi(ch[0] - 12)], bar + 0.4), t0, 0.3 * layers["drone"])
+        if layers.get("pulse"):
+            for k in (0, 1, 2, 3):
+                place(out, bass(midi(ch[0] - 24), 0.35), t0 + k * beat, (0.6 if k % 2 == 0 else 0.4) * layers["pulse"])
         if layers.get("bell_sparse"):
             for k in (0, 3, 6):
                 place(out, bell(midi(ch[(k + b) % 3] + 24), 1.6), t0 + k * beat / 2, 0.14 * layers["bell_sparse"])
@@ -205,6 +216,59 @@ def sfx(name: str, rng: np.random.Generator) -> np.ndarray:
         for k in range(10):
             place(out, shaker(0.06, rng), k * 0.07 + rng.uniform(0, 0.03), 1.2)
         return out
+    if name == "click":  # tiny plastic click (an eye opening)
+        t = t_axis(0.05)
+        return np.sin(2 * np.pi * 2400 * t) * np.exp(-120 * t) * 0.5 + rng.standard_normal(len(t)) * np.exp(-200 * t) * 0.3
+    if name == "tick":
+        t = t_axis(0.04)
+        return np.sin(2 * np.pi * 1800 * t) * np.exp(-150 * t) * 0.4
+    if name == "clock":  # deep bong with a long tail
+        out = np.zeros(int(3.0 * SR))
+        t = t_axis(3.0)
+        for ratio, amp in ((1, 1.0), (2.0, 0.5), (3.01, 0.25), (4.2, 0.15)):
+            out += amp * np.sin(2 * np.pi * 110 * ratio * t) * np.exp(-1.3 * ratio * t)
+        return out * np.minimum(1, t / 0.005) * 0.5
+    if name == "steps":  # tiny doll footsteps, 1.6 s of patter
+        out = np.zeros(int(1.8 * SR))
+        for k in range(12):
+            t = t_axis(0.06)
+            thump = np.sin(2 * np.pi * (180 + 40 * (k % 3)) * t) * np.exp(-60 * t)
+            place(out, thump, k * 0.14 + rng.uniform(0, 0.03), 0.5)
+        return out
+    if name == "growl":
+        t = t_axis(1.0)
+        f = 70 + 8 * np.sin(2 * np.pi * 6 * t)
+        n = rng.standard_normal(len(t))
+        tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 9 * t)))
+        return (tone + 0.25 * n) * np.sin(np.pi * t) ** 0.5 * 0.45
+    if name == "switch":
+        out = np.zeros(int(0.2 * SR))
+        place(out, sfx("click", rng), 0.0, 1.0)
+        place(out, sfx("click", rng), 0.05, 0.7)
+        return out
+    if name == "jingle":  # little bells on a string
+        out = np.zeros(int(1.0 * SR))
+        for k in range(5):
+            place(out, bell(midi(96 + (k % 2) * 3), 0.5, 1.5), k * 0.06, 0.35)
+        return out
+    if name == "weld":  # crackle
+        t = t_axis(1.2)
+        n = rng.standard_normal(len(t)) * (rng.random(len(t)) < 0.02)
+        env = np.minimum(1, t / 0.05) * np.minimum(1, (1.2 - t) / 0.2)
+        return n * env * 0.9
+    if name == "creak":
+        t = t_axis(0.7)
+        f = 220 + 60 * np.sin(2 * np.pi * 1.4 * t)
+        saw = ((np.cumsum(f) / SR) % 1) * 2 - 1
+        return saw * np.sin(np.pi * t / 0.7) * 0.2
+    if name == "musicbox":  # the music box tune (original melody), ~6 s
+        out = np.zeros(int(7.0 * SR))
+        tune = [76, 79, 84, 83, 79, 76, 74, 76, 79, 77, 74, 72, 74, 76, 79, 84, 88, 86, 84]
+        for k, n in enumerate(tune):
+            place(out, bell(midi(n), 1.2, 0.6), k * 0.3, 0.55)
+            if k % 4 == 0:
+                place(out, bell(midi(n - 24), 1.6, 0.3), k * 0.3, 0.3)
+        return out
     raise ValueError(f"unknown sfx '{name}'")
 
 
@@ -259,6 +323,7 @@ def main() -> None:
     sections = [(when(s["from"]) if i else 0.0, s["mood"]) for i, s in enumerate(story.get("music", []))]
     if sections:
         music = build_music(sections, dur, rng)
+        music = np.pad(music, (0, max(0, len(voice) - len(music))))[: len(voice)]
         music = music / (np.max(np.abs(music)) + 1e-9)
         mix += args.music_gain * music * duck_envelope(voice)
     for cue in story.get("sfx", []):
